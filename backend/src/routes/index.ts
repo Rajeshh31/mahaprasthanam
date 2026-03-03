@@ -4,7 +4,7 @@ import bookingRoutes from './bookingRoutes';
 import paymentRoutes from './paymentRoutes';
 import documentRoutes from './documentRoutes';
 import authRoutes from './authRoutes';
-import { authenticate, authorize } from '../controllers/authController';
+import { authenticate, authorize } from "../middleware/middleware";
 import { AdminController } from '../controllers/adminController';
 import { PaymentGatewayController } from '../controllers/paymentGatewayController';
 

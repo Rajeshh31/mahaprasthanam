@@ -13,7 +13,7 @@ import StepPriest from "@/components/booking/StepPriest";
 import StepYourInfo from "@/components/booking/StepYourInfo";
 import StepSchedule from "@/components/booking/StepSchedule";
 import StepPayment from "@/components/booking/StepPayment";
-import { apiClient, CreateBookingData, Booking } from "@/lib/api";
+import { apiClient, CreateBookingData, type Booking } from "@/lib/api";
 
 declare global {
   interface Window {
@@ -195,7 +195,7 @@ const Booking = () => {
         address: formData.address,
         vehicleType: formData.vehicleType ? (formData.vehicleType as 'ambulance' | 'ac-ambulance' | 'hearse') : undefined,
         vehicleNeededNow: formData.vehicleNeededNow === 'yes',
-        priestService: formData.priestService || 'none',
+        priestService: (formData.priestService || 'none') as 'none' | 'basic' | 'full',
         vipService: formData.vipService === 'yes',
         preferredDate: formData.preferredDate,
         preferredTimeSlot: formData.preferredTimeSlot,
@@ -240,7 +240,7 @@ const Booking = () => {
       case 4: return <StepPriest {...props} />;
       case 5: return <StepYourInfo {...props} />;
       case 6: return <StepSchedule {...props} />;
-      case 7: return <StepPayment {...props} booking={bookingResponse} />;
+      case 7: return <StepPayment {...props} />;
       default: return null;
     }
   };

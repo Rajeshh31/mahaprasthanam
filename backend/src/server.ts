@@ -3,7 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import routes from './routes';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
-import { authenticate, authorize } from './controllers/authController';
+//import { authenticate, authorize } from './controllers/authController';
 import { initializeDatabase } from './config/database';
 import { sendEmail } from './config/mail';
 import { connectMongoDB } from './config/mongodb';

@@ -1,6 +1,6 @@
-import { Router } from 'express';
-import { PaymentController } from '../controllers/paymentController';
-import { authenticate, authorize } from '../controllers/authController';
+import { Router } from "express";
+import { PaymentController } from "../controllers/paymentController";
+import { authenticate, authorize } from "../middleware/middleware";
 
 const router = Router();
 
